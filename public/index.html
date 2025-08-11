@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Acta de Entrega del Servicio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- Contenedor principal -->
+  <!--<div class="container"> -->
+  <!-- Sección de Login -->
+  <div id="loginSection" class="login-section">
+    <div class="login-header">
+      <img src="Unisys_LogoB.png" alt="Unisys Logo" class="login-logo">
+      <h2>Acta de Entrega del Servicio</h2>
+    </div>
+
+    <form id="loginForm" class="login-form">
+      <div class="form-group">
+        <label for="loginEmail">Correo electrónico:</label>
+        <div class="input-with-icon">
+          <i class="fas fa-envelope"></i>
+          <input type="email" id="loginEmail" required placeholder="usuario@bancolombia.com.co">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="loginPassword">Contraseña:</label>
+        <div class="input-with-icon">
+          <i class="fas fa-lock"></i>
+          <input type="password" id="loginPassword" placeholder="Ingrese su contraseña">
+          <i class="fas fa-eye password-toggle" id="togglePassword"></i>
+        </div>
+      </div>
+
+      <div id="loginMessage" class="login-message"></div>
+
+      <button type="submit" class="btn-login">
+        <i class="fas fa-sign-in-alt"></i> Ingresar
+      </button>
+
+      <div class="forgot-password">
+        <a href="#" id="forgotPasswordLink" style="font-size: 0.9em; display: block; margin-top: 10px; text-align: center; color: #00ffff;">
+          ¿Olvidaste tu contraseña?
+        </a>
+      </div>
+      
+    </form>
+
+    <div class="login-footer">
+      <p>Solo personal autorizado</p>
+    </div>
+  </div>
+
+  <!-- Sección del formulario principal -->
+  <form id="formContainer" class="form-container" style="display: none;">
+    <div class="user-bar">
+      <button id="logoutBtn" title="Cerrar sesión">
+        <i class="fas fa-sign-out-alt"></i>
+      </button>
+    </div>
+
+
+    <h2>ACTA DE ENTREGA DEL SERVICIO BANCOLOMBIA</h2>
+
+    <!-- Sección 1: Datos del Servicio -->
+    <div class="accordion">
+      <div class="accordion-header">DATOS DEL SERVICIO</div>
+      <div class="accordion-content">
+        <label for="ordenCambio">Orden de Cambio</label>
+        <input type="text" id="ordenCambio" name="ordenCambio">
+
+        <label for="codSucursal">Código Suc / Admin</label>
+        <input type="text" id="codSucursal" name="codSucursal">
+
+        <label for="sucursalAdmin">Sucursal/Admin</label>
+        <input type="text" id="sucursalAdmin" name="sucursalAdmin" value="Edificio no registrado" readonly>
+
+        <label for="emailUsuario">Email Usuario</label>
+        <input type="email" id="emailUsuario" name="emailUsuario"
+          placeholder="email de quien se le entrega el servicio">
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Sección 2: Equipos Instalados -->
+    <div class="accordion">
+      <div class="accordion-header">EQUIPOS INSTALADOS O INTERVENIDOS</div>
+      <div class="accordion-content">
+        <label for="tipoElemento">Tipo de Elemento</label>
+        <select id="tipoElemento" name="tipoElemento">
+          <option value="equipo">Equipo</option>
+          <option value="periferico">Periférico</option>
+          <option value="kitTecnologico">Kit Tecnológico</option>
+        </select>
+
+        <div id="equipoFields">
+          <label for="usuarioRed">Usuario de Red</label>
+          <input type="text" id="usuarioRed" name="usuarioRed"
+            placeholder="usuariored (bancolombia, nequi o grupocibest)">
+
+          <label for="placaEquipo">Placa</label>
+          <input type="text" id="placaEquipo" name="placaEquipo">
+
+          <label for="serialEquipo">Serial</label>
+          <input type="text" id="serialEquipo" name="serialEquipo">
+
+          <label for="tipoEquipo">Tipo de equipo</label>
+          <input type="text" id="tipoEquipo" name="tipoEquipo">
+
+          <label for="hostnameEquipo">Hostname</label>
+          <input type="text" id="hostnameEquipo" name="hostnameEquipo">
+
+          <label for="ctlag">Ctlag</label>
+          <select id="ctlag" name="ctlag">
+            <option value=""> </option>
+            <option value="PUESTO ESTANDAR">PUESTO ESTANDAR</option>
+            <option value="SALA DE CAPACITACION">SALA DE CAPACITACION</option>
+            <option value="EQUIPO SOPORTE">EQUIPO SOPORTE</option>
+            <option value="UNISYS">UNISYS</option>
+            <option value="FORMACION VIRTUAL">FORMACION VIRTUAL</option>
+            <option value="TELETRABAJO">TELETRABAJO</option>
+            <option value="APRENDIZ">APRENDIZ</option>
+            <option value="PRUEBAS">PRUEBAS</option>
+            <option value="NEQUI">NEQUI</option>
+            <option value="RPA">RPA</option>
+          </select>
+
+          <label for="systemRole">System Role</label>
+          <select id="systemRole" name="systemRole">
+            <option value=""> </option>
+            <option value="Puesto de Trabajo Standar">Puesto de Trabajo Standar</option>
+            <option value="Puesto Mesa de Dinero">Puesto Mesa de Dinero</option>
+            <option value="Sala de Capacitacion">Sala de Capacitacion</option>
+            <option value="Empty">Empty</option>
+          </select>
+        </div>
+
+        <div id="perifericoFields" style="display: none;">
+          <label for="listadoPerifericos">Seleccione Periférico</label>
+          <select id="listadoPerifericos" name="listadoPerifericos">
+            <option value="">Seleccione...</option>
+            <option value="Teclado">Teclado</option>
+            <option value="Mouse">Mouse</option>
+            <option value="Conversor de red">Conversor de red</option>
+            <option value="Cargador (cpu - portatil)">Cargador (cpu - portatil)</option>
+            <option value="Cable HDMI">Cable HDMI</option>
+            <option value="Conversor VGA a HDMI">Conversor VGA a HDMI</option>
+            <option value="Display port">Display port</option>
+            <option value="Cable de poder">Cable de poder</option>
+            <option value="Cable USB">Cable USB</option>
+            <option value="Guaya">Guaya</option>
+            <option value="Cable de red">Cable de red</option>
+            <option value="Morral">Morral</option>
+            <option value="Kit ergonomico">Kit ergonómico</option>
+            <option value="Conversor tipo C">Conversor tipo C</option>
+            <option value="Multipuerto">Multipuerto</option>
+            <option value="Cable VGA">Cable VGA</option>
+            <option value="Estuche Tablet">Estuche Tablet</option>
+            <option value="Cable poder Validadora">Cable poder Validadora</option>
+            <option value="Cable USB Validadora">Cable USB Validadora</option>
+            <option value="Guaya Seguridad (DELL)">Guaya Seguridad (DELL)</option>
+            <option value="Guaya Seguridad (HP)">Guaya Seguridad (HP)</option>
+          </select>
+          <label for="usuarioRedPeriferico">Usuario de Red (Periférico)</label>
+          <input type="text" id="usuarioRedPeriferico" name="usuarioRedPeriferico"
+            placeholder="usuariored (bancolombia, nequi o grupocibest)">
+        </div>
+
+        <div id="kitTecnologicoFields" style="display: none;">
+          <label for="usuarioRedKitTecnologico">Usuario de Red (Kit Tecnológico)</label>
+          <input type="text" id="usuarioRedKitTecnologico" name="usuarioRedKitTecnologico"
+            placeholder="usuariored (bancolombia, nequi o grupocibest)">
+        </div>
+
+        <div class="button-container">
+          <button type="button" id="btnAgregarEquipo">Agregar Elemento</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sección 3: Consolidados -->
+    <div class="accordion">
+      <div class="accordion-header">CONSOLIDADO DE EQUIPOS A INTERVENIR / ASIGNAR</div>
+      <div class="accordion-content">
+        <div class="tabla-scroll">
+          <table id="tablaEquipos">
+            <thead>
+              <tr>
+                <th>Elemento</th>
+                <th>Placa In</th>
+                <th>Serial In</th>
+                <th>Usuario</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td colspan="5">Sin datos aún</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sección 4: Equipos Retirados -->
+    <div class="accordion">
+      <div class="accordion-header">EQUIPOS RETIRADOS</div>
+      <div class="accordion-content">
+
+        <label for="tipoRetiro">Tipo de Retiro</label>
+        <select id="tipoRetiro" name="tipoRetiro">
+          <option value="equipoRetirado">Equipo Retirado</option>
+          <option value="noRetira">No se retira elemento</option>
+          <option value="noAsigna">No se asigna equipo</option>
+        </select>
+
+        <div id="equipoRetiradoFields">
+          <label for="usuarioRedRetirado">Usuario de Red</label>
+          <input type="text" id="usuarioRedRetirado" name="usuarioRedRetirado" placeholder="usuario@bancolombia.com.co">
+
+          <label for="placaRetirado">Placa</label>
+          <input type="text" id="placaRetirado" name="placaRetirado">
+
+          <label for="serialRetirado">Serial</label>
+          <input type="text" id="serialRetirado" name="serialRetirado">
+
+          <label for="tipoEquipoRetirado">Tipo de equipo</label>
+          <input type="text" id="tipoEquipoRetirado" name="tipoEquipoRetirado">
+
+          <label for="hostnameRetirado">Hostname</label>
+          <input type="text" id="hostnameRetirado" name="hostnameRetirado">
+
+          <label for="estadoRetirado">Estado</label>
+          <select id="estadoRetirado" name="estadoRetirado">
+            <option value=""> </option>
+            <option value="Transferred">Transferred</option>
+            <option value="InInventory">In Inventory</option>
+          </select>
+        </div>
+
+        <div id="noRetiraFields" style="display: none;">
+          <label for="motivoNoRetiro">Motivo de no retiro</label>
+          <select id="motivoNoRetiro" name="motivoNoRetiro">
+            <option value=""> </option>
+            <option value="Hurto">Hurto</option>
+            <option value="PuestoNuevo">Puesto Nuevo</option>
+            <option value="NA">NA</option>
+            <option value="AR">AR</option>
+          </select>
+
+          <div id="seleccioneARContainer" style="display: none; margin-top: 10px;">
+            <label for="seleccioneAR">Seleccione el AR</label>
+            <select id="seleccioneAR" name="seleccioneAR">
+              <option value=""> </option>
+              <option value="Santander Camargo">Santander Camargo</option>
+              <option value="Javier Montealegre">Javier Montealegre</option>
+              <option value="Pilar Avila">Pilar Avila</option>
+              <option value="Gerardo Ardila">Gerardo Ardila</option>
+              <option value="Martin Calderon">Martin Calderon</option>
+              <option value="Jhonatan Palacio">Jhonatan Palacio</option>
+              <option value="Lina Margarita Rios">Lina Margarita Rios</option>
+              <option value="Jhon Arboleda">Jhon Arboleda</option>
+              <option value="Anyi J Sanchez">Anyi J Sanchez</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="noAsignaFields" style="display: none;">
+          <!-- No hay campos adicionales para "No se asigna equipo" por ahora -->
+        </div>
+
+        <div class="button-container">
+          <button type="button" id="btnAgregarEquipoOut">Agregar Equipo</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sección 5: Consolidados -->
+    <div class="accordion">
+      <div class="accordion-header">CONSOLIDADO DE EQUIPOS A RETIRAR</div>
+      <div class="accordion-content">
+        <div class="tabla-scroll">
+          <table id="tablaEquipoOut">
+            <thead>
+              <tr>
+                <th>Elemento</th>
+                <th>Placa Out</th>
+                <th>Serial Out</th>
+                <th>Usuario</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyOut">
+              <tr>
+                <td colspan="5">Sin datos aún</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sección 6 de Observaciones y Envío -->
+    <div class="accordion">
+      <div class="accordion-header">OBSERVACIONES</div>
+      <div class="accordion-content">
+        <label for="observaciones">Observaciones</label>
+        <textarea id="observaciones" name="observaciones" rows="4"
+          placeholder="Use este espacio para agregar cualquier novedad con la entrega del servicio..."></textarea>
+      </div>
+    </div>
+
+    <div class="button-container">
+      <button type="submit" id="btnEnviar">Enviar</button>
+    </div>
+
+
+  </div> <!-- fin de formContainer -->
+
+  <!-- </div> --> <!-- fin de container -->
+
+  <script type="module" src="js/main.js"></script>
+
+</body>
+
+
+
+</html>

@@ -1,0 +1,128 @@
+{
+    "type": "object",
+    "properties": {
+        "emailDestinatario": {
+            "type": "string"
+        },
+        "asunto": {
+            "type": "string"
+        },
+        "cuerpoHTML": {
+            "type": "string"
+        },
+        "itemsParaSharePoint": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "Title": {
+                        "type": "string"
+                    },
+                    "OC": {
+                        "type": "string"
+                    },
+                    "USUARIO DE RED": {
+                        "type": "string"
+                    },
+                    "SUCURSAL": {
+                        "type": "string"
+                    },
+                    "CODIGO_SUCURSAL": {
+                        "type": "string"
+                    },
+                    "Observacion": {
+                        "type": "string"
+                    },
+                    "Respuesta del Colaborador": {
+                        "type": "string"
+                    },
+                    "Comentarios del Colaborador": {
+                        "type": "string"
+                    },
+                    "Respuesta del Ingeniero": {
+                        "type": "string"
+                    },
+                    "AR": {
+                        "type": "string"
+                    },
+                    "Citag": {
+                        "type": "string"
+                    },
+                    "System_role": {
+                        "type": "string"
+                    },
+                    "Kit_tecnologico": {
+                        "type": "string"
+                    },
+                    "noAsigna": {
+                        "type": "boolean"
+                    },
+                    "noRetira": {
+                        "type": "boolean"
+                    },
+                    "Movimiento": {
+                        "type": "string"
+                    },
+                    "TIPO EQUIPO": {
+                        "type": "string"
+                    },
+                    "PLACA IN": {
+                        "type": "string"
+                    },
+                    "SERIAL IN": {
+                        "type": "string"
+                    },
+                    "HOSTNAME IN": {
+                        "type": "string"
+                    },
+                    "PLACA OUT": {
+                        "type": "string"
+                    },
+                    "SERIAL OUT": {
+                        "type": "string"
+                    },
+                    "HOSTNAME OUT": {
+                        "type": "string"
+                    },
+                    "Estado": {
+                        "type": "string"
+                    },
+                    "Periferico": {
+                        "type": "string"
+                    },
+                    "Motivo": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "Title",
+                    "OC",
+                    "USUARIO DE RED",
+                    "SUCURSAL",
+                    "CODIGO_SUCURSAL",
+                    "Observacion",
+                    "Respuesta del Colaborador",
+                    "Comentarios del Colaborador",
+                    "Respuesta del Ingeniero",
+                    "AR",
+                    "Citag",
+                    "System_role",
+                    "Kit_tecnologico",
+                    "noAsigna",
+                    "noRetira",
+                    "Movimiento",
+                    "TIPO EQUIPO",
+                    "PLACA IN",
+                    "SERIAL IN",
+                    "HOSTNAME IN",
+                    "PLACA OUT",
+                    "SERIAL OUT",
+                    "HOSTNAME OUT",
+                    "Estado",
+                    "Periferico",
+                    "Motivo"
+                ]
+            }
+        }
+    }
+}
