@@ -14,8 +14,7 @@ export async function enviarCodigoAFlujoAzure(codigo) {
       if (!response.ok) throw new Error(`Error en la solicitud: ${response.status}`);
   
       const data = await response.json();
-      const item = data?.body?.[0];
-      return item ? { nombreSucursal: item.Nombre || "" } : null;
+ return { nombreSucursal: data.body };
     } catch (error) {
       console.error("Error consultando Azure:", error);
       alert("Error al consultar sucursal");
